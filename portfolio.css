@@ -189,3 +189,10 @@ h1, h2, h3 { font-weight: 400; }
 /* Prevent long addresses and URLs from widening the page on small screens. */
 .contact-aside, .about-details, .work-main { min-width: 0; }
 .work-link, .quiet-link { overflow-wrap: anywhere; }
+
+/* Make tab navigation easy to find while preserving the quiet visual style. */
+.nav a:focus-visible, .work-link:focus-visible, .quiet-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+  border-radius: 1px;
+}
