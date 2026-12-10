@@ -67,3 +67,7 @@ The road animation pauses when its desktop-only panel is hidden, the viewport is
 ## Interaction regression checks
 
 The portfolio restores the car position when a browser tab resumes or when visitors navigate backward and forward. Section links update their current-location state after a direct hash jump, and the test suite checks that the experience-first layout and labelled sections remain intact. The design does not depend on these enhancements; the content and anchors remain usable without JavaScript.
+
+## Navigation and motion notes
+
+A section URL such as `/#work` activates the matching navigation state immediately, including on the first page load. Visible keyboard focus remains distinct from normal hover styling. The road animation stays visually parked for visitors requesting reduced motion, and both the homepage and contact page provide descriptive link-preview metadata.
