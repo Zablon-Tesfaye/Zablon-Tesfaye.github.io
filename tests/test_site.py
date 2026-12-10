@@ -139,6 +139,7 @@ class PortfolioChecks(unittest.TestCase):
         script = (ROOT / "script.js").read_text(encoding="utf-8")
         stylesheet = (ROOT / "portfolio.css").read_text(encoding="utf-8")
         self.assertIn("hashchange", script)
+        self.assertIn("if (window.location.hash) updateHashSelection()", script)
         self.assertIn('aria-current", "location"', script)
         self.assertIn('.nav a[aria-current="location"]', stylesheet)
 
@@ -163,6 +164,7 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('"pageshow"', script)
         self.assertIn('prefers-reduced-motion', script)
         self.assertIn('@media (prefers-reduced-motion: reduce)', stylesheet)
+        self.assertNotIn('transform: translate(-50%, 0px)', stylesheet)
         self.assertIn('@media (max-width: 1199px)', stylesheet)
         self.assertIn('height: calc(100vh - 120px)', stylesheet)
         self.assertIn('height: calc(100dvh - 120px)', stylesheet)
