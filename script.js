@@ -27,14 +27,16 @@ if (sectionTargets.length && "IntersectionObserver" in window) {
     }
   }, { rootMargin: "-18% 0px -65% 0px" });
   sectionTargets.forEach((section) => observer.observe(section));
-  // Hash links also work when visitors arrive directly from an external profile.
-  window.addEventListener("hashchange", () => {
+  // Mark direct section links immediately as well as on later hash changes.
+  function updateHashSelection() {
     const current = window.location.hash;
     sectionLinks.forEach((link) => {
       if (link.getAttribute("href") === current) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
-  });
+  }
+  window.addEventListener("hashchange", updateHashSelection);
+  if (window.location.hash) updateHashSelection();
 
   // Clear the section highlight when the visitor returns to the introduction.
   const introduction = document.querySelector("#top");
