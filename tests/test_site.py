@@ -143,6 +143,11 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('aria-current", "location"', script)
         self.assertIn('.nav a[aria-current="location"]', stylesheet)
 
+    def test_contact_social_preview_is_consistent(self):
+        html = (ROOT / "contacts.html").read_text(encoding="utf-8")
+        self.assertIn('<meta property="og:title" content="Contact — Zablon Tesfaye">', html)
+        self.assertIn('<meta property="og:url" content="https://zablon-tesfaye.github.io/contacts.html">', html)
+
     def test_sitemap_and_svg_parse_as_xml(self):
         # Catch malformed public metadata or artwork before GitHub Pages deploys.
         for file in ("sitemap.xml", "favicon.svg", "autonomous-car.svg"):
